@@ -3,8 +3,8 @@
  * Plugin Name: B Chart
  * Plugin URI:  https://bplugins.com/
  * Description: Easily display interactive Data Chart.
- * Version: 1.0.0
- * Author: bPlugins LLC
+ * Version: 1.0.1
+ * Author: bPlugins
  * Author URI: http://bplugins.com
  * License: GPLv3
  * Text Domain:  b-chart
@@ -16,7 +16,7 @@ if (!defined('ABSPATH')) {
 }
 // SOME INITIAL SETUP
 define('BPBC_PLUGIN_DIR', plugin_dir_url( __FILE__ ));
-define('BPBC_VER', '1.0.0');
+define('BPBC_VER', '1.0.1');
 
 // LOAD PLUGIN TEXT-DOMAIN
 function bpbc_load_textdomain(){
@@ -30,6 +30,11 @@ function bpbc_assets(){
     wp_register_script('bpbc-chart-config', BPBC_PLUGIN_DIR .'public/assets/js/chart-config.js', ['bpbc-chart'], BPBC_VER, true );
     wp_enqueue_script('bpbc-chart');
     wp_enqueue_script('bpbc-chart-config');
+
+    // Style
+    wp_register_style('bpbc-custom-style', plugin_dir_url(__FILE__) . 'public/assets/css/custom-style.css');
+    wp_enqueue_style('bpbc-custom-style');
+
 }
 add_action('wp_enqueue_scripts', 'bpbc_assets');
 
@@ -37,7 +42,9 @@ add_action('wp_enqueue_scripts', 'bpbc_assets');
 function bpbc_admin_style()
 {
     wp_register_style('bpbc-admin-style', plugin_dir_url(__FILE__) . 'public/assets/css/admin-style.css');
+    wp_register_style('bpbc-readonly-style', plugin_dir_url(__FILE__) . 'public/assets/css/readonly.css');
     wp_enqueue_style('bpbc-admin-style');
+    wp_enqueue_style('bpbc-readonly-style');
 }
 add_action('admin_enqueue_scripts', 'bpbc_admin_style');
 
@@ -52,18 +59,19 @@ function bpbc_shortcode( $atts ) {
     <!-- Chart Meta Data -->
     <?php  $chartDatas = get_post_meta( $id, '_bpbcbchart_', true ); ?>
     
-    <div classs ="bChart_parent_contener">
+    <div class="bChart_parent_contener">
         <!-- Chart Container -->
-        <div class="bChart_container" >
+        <div class="bChart_container" id="bchart_id_<?php echo esc_attr($id); ?>" >
             <canvas class="bChart" width="400" height="400" data-bchart='<?php echo esc_attr(wp_json_encode($chartDatas) ); ?>'></canvas>
         </div>
     </div>
     <!-- Style  -->
 
     <style>
-        .bChart_container {
+        <?php echo "#bchart_id_".esc_attr($id); ?>{
             width: <?php echo isset( $chartDatas['bchart_width']['width'] ) ? esc_attr( $chartDatas['bchart_width']['width'] ) : ''; ?>% !important;
         }
+
     </style>
   
 <?php   
@@ -118,7 +126,6 @@ require_once 'inc/codestar/csf-config.php';
 if( class_exists( 'CSF' )) {
     require_once 'inc/bchart-options.php';
 }
-
 
 //
 /*-------------------------------------------------------------------------------*/

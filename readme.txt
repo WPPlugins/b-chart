@@ -1,9 +1,10 @@
-=== B Chart - The Chart Plugin for WordPress ===
-Contributors: bplugins, srabonr
-Tags: chart, data , chart js , widget , block
-Requires at least: 5.4
-Tested up to: 5.8
-Stable tag: 1.0.0
+=== B Chart – Line, Bar, Pie, and Other Charts ===
+Contributors: bplugins, shehabulislam, abuhayat
+Tags: chart, data, chart js, widget, block
+Requires at least: 5.7+
+Tested up to: 6.8
+Stable tag: 1.0.1
+Donate link: https://www.buymeacoffee.com/abuhayat
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +13,7 @@ Create and display Data Chart on your site within a few click. Easily visualize 
 
 == Description ==
 
-Create and display Data Chart on your site within a few click. Easily visualize your data!
+Create and display a Data Chart on your site within a few click. Easily visualize your data!
 This plugin supports 8 chart types: bar, line, area, pie, bubble, radar, polar, and scatter.
 
 
@@ -21,14 +22,13 @@ This plugin supports 8 chart types: bar, line, area, pie, bubble, radar, polar, 
 
 = How To Use? =
 
-
 * Go to -> B-Chart from Dashboard menu -> Add New.
-* Configure the Chart according to your preference 
-* Copy the Generated shortcode from the chart edit screen and paste in shortcode block in the edit screen of a post or page. 
-* Enjoy! 
+* Configure the Chart according to your preference
+* Copy the Generated shortcode from the chart edit screen and paste in shortcode block in the edit screen of a post or page.
+* Enjoy !!!
 
 
-= ⭐ Checkout our other WordPress Plugins- = 
+= ⭐ Checkout our other WordPress Plugins = 
 
 🔥 **[Html5 Audio Player](https://audioplayerwp.com/)** – Best audio player plugin for WordPress.
 
@@ -54,17 +54,26 @@ e.g.
 
 == Frequently Asked Questions ==
 
-
 == Screenshots ==
 
 1. Sidebar menu
 2. Chart List
 3. Create Chart
-4. Line Chart
-5. Bar Chart
-6. Polar Area Chart
+4. Pie Chart
+5. Line Chart
+6. Bar Chart
+7. PolarArea Chart
+8. Radar Chart
+8. Doughnut Chart
 
 == Changelog ==
+
+= 1.0.1 =
+* Added Pie Chart Option
+* Improved Settings Panel
+* More organized Options
+* Added new Screenshots
+* Fix mirror issues
 
 
 = 1.0.0 =

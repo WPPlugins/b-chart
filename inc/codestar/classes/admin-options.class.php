@@ -490,7 +490,7 @@ if ( ! class_exists( 'CSF_Options' ) ) {
 
     public function add_admin_footer_text() {
       $default = 'Thank you for creating with <a href="http://codestarframework.com/" target="_blank">Codestar Framework</a>';
-      echo ( ! empty( $this->args['footer_credit'] ) ) ? esc_html($this->args['footer_credit']) : wp_kses($default);
+      echo ( ! empty( $this->args['footer_credit'] ) ) ? esc_html($this->args['footer_credit']) : wp_kses($default, array('a'=> array('href'=> array(), 'target'=> array())));
     }
 
     public function error_check( $sections, $err = '' ) {

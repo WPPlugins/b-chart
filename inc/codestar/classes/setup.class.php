@@ -679,7 +679,7 @@ if ( ! class_exists( 'CSF' ) ) {
       if ( ! empty( $field_type ) ) {
 
         // These attributes has been sanitized above.
-        echo '<div class="csf-field csf-field-'. esc_attr($field_type . $is_pseudo . $class . $visible) .'"'. esc_attr($depend) .'>';
+        echo '<div class="csf-field csf-field-'. esc_attr($field_type . $is_pseudo . $class . $visible) .'"'. $depend .'>';
 
         if ( ! empty( $field['fancy_title'] ) ) {
           echo '<div class="csf-fancy-title">' . esc_html($field['fancy_title']) .'</div>';

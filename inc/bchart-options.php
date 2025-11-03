@@ -33,15 +33,17 @@ CSF::createSection( $prefix, array(
     ), 
     array(
       'id'    => 'chart_type',
-      'type'  => 'select',
+      'type'  => 'button_set',
       'title' => 'Chart Type',
-      'desc' => 'Select Chart Type From The List',
+      'desc' => 'Select Chart Type From The List. <cite style="color: #0085ba; font-weight: bold"></cite>',
+      'class' => 'chart-readonly',
       'options'     => array(
+        'pie' => 'Pie',
         'line' => 'Line',
         'bar' => 'Bar',
-        'radar' => 'Radar',
-        'doughnut' => 'Doughnut',
-        'polarArea' => 'PolarArea',
+        // 'radar' => 'Radar',
+        // 'doughnut' => 'Doughnut',
+        // 'polarArea' => 'PolarArea'
       ),
       'default'     => 'line',
     ), 
@@ -50,17 +52,78 @@ CSF::createSection( $prefix, array(
       'type'  => 'text',
       'title' => 'Chart Labels',
       'desc' => 'Input List of Label Name by comma(\',\') separate',
-      'default'=> 'January, February, March,'
+      'default'=> 'January, February, March,',
+      'dependency' => array(
+        array( 'chart_type', 'any', 'line,bar,radar', 'all'),
+      ),
     ), 
+    // Data Label and Color
+    array(
+      'id'        => 'chart_opt_special', // chart label and color
+      'type'      => 'group',
+      'title'     => 'Chart Data',
+      'button_title'=> ' Add New Data',
+      'subtitle'  => 'Input Same Number Of Data For Every Label/Dataset. Example if Label/Dataset: Red = 2,0,3 Then Rest of The Label / Dataset Will Follow Same Rule.',
+      'desc' => 'Create Chart Data',
+      'fields'    => array(
+        array(
+          'id'    => 'data_label',
+          'type'  => 'text',
+          'title' => 'Label',
+          'default'=> 'Red',
+        ),
+        array(
+          'id'    => 'data_list',
+          'type'  => 'group',
+          'title' => 'Data',
+          'subtitle' => 'Only Number Acceptable.',
+          'button_title'=> ' Add New Data',
+          'fields'    => array(
+            array(
+              'id'    => 'data',
+              'type'  => 'text',
+              // 'title' => 'Label',
+              'default'=> 5,
+            ),
+          ),
+
+        ),
+        array(
+          'id'    => 'data_bg',
+          'type'  => 'color',
+          'title' => 'Color',
+          'default'=> 'rgba(0, 168, 255, 0.3)',
+
+        ),
+        array(
+          'id'    => 'data_bder_color',
+          'type'  => 'color',
+          'title' => 'Border Color',
+          'default'=> 'transparent',
+        ),
+
+      ),
+      'dependency' => array(
+        array( 'chart_type', 'any', 'pie,polarArea,doughnut', 'all'),
+      ),
+    ), // End of Data
 
     // Data Group
     array(
       'id'        => 'data_chart_opt',
       'type'      => 'group',
       'title'     => 'Chart Data',
+      'subtitle'  => 'Input Data For Every Label Example if Labels: january,February,March Then Dataset/T-Shirt Data: 10, 0, 3',
       'button_title'=> 'Add New Chart Data',
       'fields'    => array(
 
+        // array(
+        //   'id'    => 'area_switcher',
+        //   'type'  => 'switcher',
+        //   'title' => 'Active Area Option',
+        //   'desc' => 'Enable or Disable Area Chart Style',
+        //   'default'=> false,
+        // ),
         array(
           'id'    => 'chart_label',
           'type'  => 'text',
@@ -73,28 +136,34 @@ CSF::createSection( $prefix, array(
           'id'        => 'chart_datas',
           'type'      => 'group',
           'title'     => 'Data',
+          'subtitle'    => 'Only Number Acceptable.',
           'button_title'=> ' Add New Data',
           'fields'    => array(
             array(
               'id'    => 'data',
               'type'  => 'text',
-              'title' => 'Chart Data',
               'default'=> 2,
             ),
-    
           ),
         ), // End of Data
         array(
           'id'    => 'data_bg',
           'type'  => 'color',
           'title' => 'Data Background',
-          'default'=> 'rgba(30,115,190,0.92)',
+          'default'=> 'rgba(0, 168, 255, 0.3)',
+          'dependency' => array(
+            array( 'chart_type', 'any', 'line,bar,radar', 'all'),
+          ),
+
         ),
         array(
           'id'    => 'data_bder_color',
           'type'  => 'color',
-          'title' => 'Border Background',
-          'default'=> 'rgba(30,115,190,0.2)',
+          'title' => 'Border Color',
+          'default'=> 'rgba(0, 168, 255, 0.9)',
+          'dependency' => array(
+            array( 'chart_type', 'any', 'line,bar,radar', 'all'),
+          ),
         ),
         array(
           'id'    => 'chart_border',
@@ -105,8 +174,23 @@ CSF::createSection( $prefix, array(
         ), 
         // End of Data Option
       ),
+      'dependency' => array(
+        array( 'chart_type', 'any', 'line,bar,radar', 'all'),
+      ),
     ),
 
+
+    array(
+      'id'    => 'chart_tension',
+      'type'  => 'spinner',
+      'title' => 'Tension',
+      'subtitle' => ' Use Number (0.1 - 0.9 or Above )',
+      'desc' => 'Choose Tension limit for chart border curve <cite style="color:red">( Tension will not work properly if animation loop enabled )</cite>',
+      'default'=> 0,
+      'dependency' => array(
+        array( 'chart_type', 'any', 'line,radar', 'all'),
+      ),
+    ),
     // Chart Title and Config
     array(
       'id'    => 'chart_point_style',
@@ -124,8 +208,12 @@ CSF::createSection( $prefix, array(
         'rectRot' => 'RectRot',
         'star' => 'star',
         'triangle' => 'Triangle'
+ 
       ),
-      'default'     => 'line'
+      'default'     => 'line',
+      'dependency' => array(
+        array( 'chart_type', 'any', 'line,bar,radar', 'all'),
+      ),
     ),
     array(
       'id'    => 'pointer_size',
@@ -133,6 +221,9 @@ CSF::createSection( $prefix, array(
       'title' => 'Pointer Size',
       'desc' => 'Input Pointer Size',
       'default'=> 2,
+      'dependency' => array(
+        array( 'chart_type', 'any', 'line,bar,radar', 'all'),
+      ),
     ),
     array(
       'id'    => 'pointer_hover_radius',
@@ -140,26 +231,29 @@ CSF::createSection( $prefix, array(
       'title' => 'Pointer Hover Size',
       'desc' => 'Input Pointer  Size On Hover',
       'default'=> 4,
+      'dependency' => array(
+        array( 'chart_type', 'any', 'line,bar,radar', 'all'),
+      ),
     ),
     //End Chart Pointer Style and Config
     array(
       'id'    => 'chart_grid_color',
       'type'  => 'color',
       'title' => 'Chart Grid Color',
-      'desc' => 'Choose Custom Grid Color, Leave Blank for Default Value',
+      'desc' => 'Choose Grid Color, Leave Blank for Default Value Or Choose Transparent Color to hide Grid',
       'default'=> '#ddd',
     ),
     array(
       'id'    => 'chart_label_color',
       'type'  => 'color',
       'title' => 'Chart Grid Label Color',
-      'desc' => 'Choose Grid Label Color, Leave Blank for Default Value',
+      'desc' => 'Choose Grid Label Color, Leave Blank for Default Value.',
       'default'=> '#555',
     ),
     // End oF Chart Grid and Label
     array(
       'id'    => 'legend_position',
-      'type'  => 'select',
+      'type'  => 'button_set',
       'title' => 'Legend Position',
       'desc' => 'Choose Legend Position From The List',
       'options'     => array(
@@ -174,6 +268,7 @@ CSF::createSection( $prefix, array(
       'id'    => 'legend_color',
       'type'  => 'color',
       'title' => 'legend Color',
+      'subtitle' => 'Set legend Text / Label Color',
       'desc' => 'Choose legend Color',
       'default'=> '#222'
     ), 
@@ -187,7 +282,6 @@ CSF::createSection( $prefix, array(
     // End Legend and Config
 
     //Title and  Subtitle
-    // Sub-heading
     array(
       'type'    => 'notice',
       'style'   => 'success',
@@ -266,12 +360,15 @@ CSF::createSection( $prefix, array(
 
   // End Title and Sub-Title area
 
-  // Sub-heading
+  // ANIMATION OPTIONS
   array(
     'type'    => 'notice',
     'style'   => 'success',
     'content' => 'Chart Animation Options : ',
     'class' => 'option_title',
+    'dependency' => array(
+      array( 'chart_type', 'any', 'line,radar', 'all'),
+    )
   ),
   array(
     'id'    => 'animation_loop',
@@ -279,6 +376,9 @@ CSF::createSection( $prefix, array(
     'title' => 'Animation Loop',
     'desc' => 'Enable or Disable Animation Loop',
     'default'=> false,
+    'dependency' => array(
+      array( 'chart_type', 'any', 'line,radar', 'all'),
+    )
   ), 
   array(
     'id'    => 'animation_type',
@@ -293,7 +393,11 @@ CSF::createSection( $prefix, array(
     'easeInOutQuad' => 'EaseInOutQuad',
     'easeInCubic' => 'EaseInCubic',
     ),
-    'default'     => 'Linear'
+    'default'     => 'Linear',
+    'dependency' => array(
+      array( 'chart_type', 'any', 'line,radar', 'all'),
+      array( 'animation_loop', '==', '1'),
+    )
   ), 
   array(
     'id'    => 'animation_duration',
@@ -301,6 +405,21 @@ CSF::createSection( $prefix, array(
     'title' => 'Animation Duration',
     'desc' => 'Input Animation Duration Here',
     'default'=> 1000,
+    'dependency' => array(
+      array( 'chart_type', 'any', 'line,radar', 'all'),
+      array( 'animation_loop', '==', '1'),
+    )
+  ), 
+  array(
+    'id'    => 'animation_tension',
+    'type'  => 'number',
+    'title' => 'Animation Tension',
+    'desc' => 'Input Animation Tension Limit Here Use Number (0.1 - 0.9 or Above )',
+    'default'=> 0,
+    'dependency' => array(
+      array( 'chart_type', 'any', 'line,radar', 'all'),
+      array( 'animation_loop', '==', '1')
+    )
   ), 
 
 
