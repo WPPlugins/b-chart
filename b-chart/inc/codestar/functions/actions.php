@@ -1,6 +1,42 @@
 <?php if ( ! defined( 'ABSPATH' ) ) { die; } // Cannot access directly.
 /**
  *
+ * Authorization guard for the backup (export/import/reset) endpoints.
+ *
+ * A nonce proves intent, not authority. These endpoints read, overwrite and delete
+ * arbitrary rows in wp_options, so they additionally require a capability check and
+ * an allowlist of option keys that CSF itself registered. Without the allowlist a
+ * caller could target unrelated options such as {prefix}user_roles.
+ *
+ * @param string $unique The option key the request is targeting.
+ * @return bool True when the current user may operate on $unique.
+ *
+ */
+if ( ! function_exists( 'csf_backup_can_manage' ) ) {
+  function csf_backup_can_manage( $unique ) {
+
+    $capability = apply_filters( 'csf_backup_ajax_capability', 'manage_options' );
+
+    if ( ! current_user_can( $capability ) ) {
+      return false;
+    }
+
+    // Only option panels registered through CSF store their data in wp_options
+    // under $unique, so they are the only legitimate targets here.
+    $allowed = array_merge(
+      array_keys( ( ! empty( CSF::$args['admin_options'] ) ) ? CSF::$args['admin_options'] : array() ),
+      array_keys( ( ! empty( CSF::$args['customize_options'] ) ) ? CSF::$args['customize_options'] : array() )
+    );
+
+    $allowed = apply_filters( 'csf_backup_ajax_allowed_keys', $allowed );
+
+    return in_array( $unique, $allowed, true );
+
+  }
+}
+
+/**
+ *
  * Get icons from admin ajax
  *
  * @since 1.0.0
@@ -72,6 +108,10 @@ if ( ! function_exists( 'csf_export' ) ) {
       die( esc_html__( 'Error: Invalid key.', 'csf' ) );
     }
 
+    if ( ! csf_backup_can_manage( $unique ) ) {
+      die( esc_html__( 'Error: You do not have permission to do that.', 'csf' ) );
+    }
+
     // Export
     header('Content-Type: application/json');
     header('Content-disposition: attachment; filename=backup-'. gmdate( 'd-m-Y' ) .'.json');
@@ -110,6 +150,10 @@ if ( ! function_exists( 'csf_import_ajax' ) ) {
       wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid key.', 'csf' ) ) );
     }
 
+    if ( ! csf_backup_can_manage( $unique ) ) {
+      wp_send_json_error( array( 'error' => esc_html__( 'Error: You do not have permission to do that.', 'csf' ) ) );
+    }
+
     if ( empty( $data ) || ! is_array( $data ) ) {
       wp_send_json_error( array( 'error' => esc_html__( 'Error: The response is not a valid JSON response.', 'csf' ) ) );
     }
@@ -139,6 +183,14 @@ if ( ! function_exists( 'csf_reset_ajax' ) ) {
 
     if ( ! wp_verify_nonce( $nonce, 'csf_backup_nonce' ) ) {
       wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid nonce verification.', 'csf' ) ) );
+    }
+
+    if ( empty( $unique ) ) {
+      wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid key.', 'csf' ) ) );
+    }
+
+    if ( ! csf_backup_can_manage( $unique ) ) {
+      wp_send_json_error( array( 'error' => esc_html__( 'Error: You do not have permission to do that.', 'csf' ) ) );
     }
 
     // Success

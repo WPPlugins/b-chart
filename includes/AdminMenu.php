@@ -1,4 +1,5 @@
 <?php
+if (!defined('ABSPATH')) { exit; }
 if (!class_exists('BPBCB_Admin_Menu')) {
   class BPBCB_Admin_Menu{
     public function __construct(){
@@ -22,9 +23,7 @@ if (!class_exists('BPBCB_Admin_Menu')) {
       <div id='bpbcbDashboard'
             data-info='<?php echo esc_attr( wp_json_encode( [
             'version' => BPBCB_VERSION,
-            'isPremium' => false,
-            'hasPro' => false,
-            'adminUrl' => admin_url(), 
+            'adminUrl' => admin_url(),
             'deleteDataOnUninstall' => BPBCB_Options::getOptions()['delete_data_on_uninstall'],
             'uninstallNonce' => wp_create_nonce('bpbcb_uninstall_nonce')
           ] ) ); ?>'

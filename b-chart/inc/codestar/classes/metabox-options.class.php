@@ -322,6 +322,12 @@ if ( ! class_exists( 'CSF_Metabox' ) ) {
         return $post_id;
       }
 
+      // The nonce above is not post-scoped, so verify the user may actually edit
+      // this specific post before writing any meta to it.
+      if ( ! current_user_can( 'edit_post', $post_id ) ) {
+        return $post_id;
+      }
+
       // XSS ok.
       // No worries, This "POST" requests is sanitizing in the below foreach.
       $request = ( ! empty( $_POST[ $this->unique ] ) ) ? $_POST[ $this->unique ] : array();

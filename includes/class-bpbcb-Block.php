@@ -1,4 +1,5 @@
 <?php
+if (!defined('ABSPATH')) { exit; }
 if (!class_exists ('BPBCB_BChart') ) {
   class BPBCB_BChart {
 
@@ -13,7 +14,7 @@ if (!class_exists ('BPBCB_BChart') ) {
       require_once BPBCB_DIR_PATH . 'includes/class-bpbcb-ShortCode.php';
       require_once BPBCB_DIR_PATH . 'includes/Options.php';
 
-      //Load My Pricing Table Path
+      //Load My Pricing Table Pathh
       $b_chart_legacy_path = BPBCB_DIR_PATH . '/b-chart/bchart.php';
 
       if (file_exists($b_chart_legacy_path)) {

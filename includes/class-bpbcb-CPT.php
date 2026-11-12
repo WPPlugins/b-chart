@@ -1,4 +1,5 @@
 <?php
+if (!defined('ABSPATH')) { exit; }
 if (! class_exists('BPBCB_CPT')) {
     class BPBCB_CPT
     {
@@ -49,11 +50,19 @@ if (! class_exists('BPBCB_CPT')) {
         public function bpbcb_b_chartBlockManageCustomColumns($column_name, $post_ID)
         {
             if ($column_name == 'shortcode') {
-              echo '<div class="bPbcAdminShortcode" id="bPbcAdminShortcode-' . esc_attr($post_ID) . '">
-                      <input value="[bpbcb_chart id=' . esc_attr($post_ID) . ']"
+              // A shortcode pointing at a draft renders nothing for visitors, so flag that
+              // here instead of letting it be copied into a page that comes out blank.
+              $is_published = 'publish' === get_post_status($post_ID);
+
+              echo '<div class="bPbcAdminShortcode' . ($is_published ? '' : ' bPbcAdminShortcode--unpublished') . '" id="bPbcAdminShortcode-' . esc_attr($post_ID) . '">
+                      <input readonly value="[bpbcb_chart id=' . esc_attr($post_ID) . ']"
                       onclick="copyBPbcAdminShortcode(\'' . esc_attr($post_ID) . '\')">
                       <span class="tooltip">' . esc_html__('Copy To Clipboard', 'b-chart') . '</span>
 				         </div>';
+
+              if (! $is_published) {
+                echo '<span class="bPbcAdminShortcodeHint">' . esc_html__('Publish to make this shortcode work.', 'b-chart') . '</span>';
+              }
             }
         }
 

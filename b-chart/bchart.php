@@ -1,4 +1,5 @@
 <?php
+if (!defined('ABSPATH')) { exit; }
     // SOME INITIAL SETUP
     define('BPBC_PLUGIN_DIR', plugin_dir_url(__FILE__));
     define('BPBC_VER', '1.0.1');
@@ -37,13 +38,35 @@
 
     function bpbc_shortcode($atts)
     {
-        extract(shortcode_atts([
-            'id' => null,
-        ], $atts));
-    ob_start(); ?>
+        $atts = shortcode_atts([
+            'id' => 0,
+        ], $atts, 'bchart');
 
-    <!-- Chart Meta Data -->
-    <?php $chartDatas = get_post_meta($id, '_bpbcbchart_', true); ?>
+        // Cast to an integer so the value is safe to interpolate into the CSS
+        // selector below, and so no arbitrary post ID can be probed for meta.
+        $id = absint($atts['id']);
+
+        if (!$id) {
+            return '';
+        }
+
+        // Only render published charts of this post type — without these checks the
+        // shortcode would expose the chart data of drafts, private and trashed posts.
+        $post = get_post($id);
+
+        if (!$post || 'bchart' !== $post->post_type || 'publish' !== $post->post_status) {
+            return esc_html__('Chart not found or invalid post type.', 'b-chart');
+        }
+
+        $chartDatas = get_post_meta($id, '_bpbcbchart_', true);
+
+        // CSS is not an HTML attribute context, so esc_attr() would not neutralise a
+        // value like "100} body{display:none" here. Coerce to a number instead.
+        $width = isset($chartDatas['bchart_width']['width']) && is_numeric($chartDatas['bchart_width']['width'])
+            ? (float) $chartDatas['bchart_width']['width']
+            : 100;
+
+    ob_start(); ?>
 
     <div class="bChart_parent_contener">
         <!-- Chart Container -->
@@ -54,8 +77,8 @@
     <!-- Style  -->
 
     <style>
-        <?php echo "#bchart_id_" . esc_attr($id); ?>{
-            width:                   <?php echo isset($chartDatas['bchart_width']['width']) ? esc_attr($chartDatas['bchart_width']['width']) : ''; ?>% !important;
+        #bchart_id_<?php echo absint($id); ?>{
+            width: <?php echo esc_html($width); ?>% !important;
         }
 
     </style>
