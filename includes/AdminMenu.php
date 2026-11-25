@@ -25,7 +25,9 @@ if (!class_exists('BPBCB_Admin_Menu')) {
             'version' => BPBCB_VERSION,
             'adminUrl' => admin_url(),
             'deleteDataOnUninstall' => BPBCB_Options::getOptions()['delete_data_on_uninstall'],
-            'uninstallNonce' => wp_create_nonce('bpbcb_uninstall_nonce')
+            'uninstallNonce' => wp_create_nonce('bpbcb_uninstall_nonce'),
+            'liveDataHub' => (bool) BPBCB_Options::getOptions()['live_data_hub'],
+            'liveDataHubNonce' => wp_create_nonce('bpbcb_live_data_hub_nonce')
           ] ) ); ?>'
       > 
       </div>
@@ -35,7 +37,7 @@ if (!class_exists('BPBCB_Admin_Menu')) {
     public function bpbcb_admin_EnqueueScripts( $screen ){
       if ('bpbcb_chart_page_block-dashboard' === $screen) {
         wp_enqueue_style('bpbcb-admin-dashboard-style', BPBCB_DIR_URL . 'build/admin/dashboard.css', [], BPBCB_VERSION);
-        wp_enqueue_script('bpbcb-admin-dashboard-script', BPBCB_DIR_URL . 'build/admin/dashboard.js', ['react', 'react-dom', "wp-components", "wp-util"], BPBCB_VERSION, true);
+        wp_enqueue_script('bpbcb-admin-dashboard-script', BPBCB_DIR_URL . 'build/admin/dashboard.js', ['react', 'react-dom', "wp-components", "wp-util", "wp-i18n"], BPBCB_VERSION, true);
       }
 
 	  }

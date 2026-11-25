@@ -1,15 +1,15 @@
 === bChart - Interactive Data Charts ===
-Contributors: bplugins, abuhayat, shihabshamim
+Contributors: bplugins, abuhayat,shihabshamim
 Tags: chart, graph, chart js, data visualization, block
 Requires at least: 6.5+
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 2.0.0
 Donate link: https://www.buymeacoffee.com/abuhayat
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Create and display a Data Chart on your site within a few clicks. Easily visualize your data!
+Create and display a Data Chart on your site within a few clicks. Easily visualize your data !
 
 
 == Description ==
@@ -34,6 +34,13 @@ Create and display a Data Chart on your site within a few clicks. Easily visuali
     - **Advanced Typography:** Full control over Google Fonts, font weights, and responsive font sizes for titles, labels, and legends.
     - **Custom Currency Support:** Add any currency symbol ($, €, £, etc.) and format data for global financial reporting.
     - **Specialized Scales:** Custom color scales and diverging palettes for Heatmaps and multi-series charts.
+
+* **Live Data Hub (New in 2.0.0):**
+    - **Google Sheets:** Feed charts from a public sheet link or a private sheet (service account) — each chart reads the tab named after its chart type.
+    - **WooCommerce:** Turn your store's orders into charts — top products, sales by category, revenue over time, order funnel, revenue vs target and more.
+    - **Auto Sync:** Choose how often live values refresh (1 minute to 24 hours), or refresh them on demand.
+    - **Resources Page:** Connect and test a data source from the dashboard, with a step-by-step guide and a demo sheet.
+    - **Safe by Design:** Off by default. A chart keeps its own data, and gets it back the moment the hub is turned off.
 
 * **Legend Options:** Control legend position (Top, Left, Bottom, Right) and customize label colors.
 * **Shortcode Support:** Use charts anywhere in your site using the easy-to-use shortcode generator.
@@ -178,6 +185,14 @@ You can simply search for the "bChart" block in the Gutenberg editor or use the 
 
 == Changelog ==
 
+= 2.0.0 = November 21 2026
+* New: Live Data Hub — feed charts from Google Sheets (public link or private sheet) or WooCommerce orders.
+* New: Resources page in the dashboard to connect and test a data source, with a setup guide and a demo sheet.
+* New: Live Data Hub panel in the block sidebar — on/off switch, sync interval, Refresh now and a link to the setup page.
+* New: WooCommerce reports for every chart type — top products, sales by category, revenue over time, order funnel, revenue vs target and more.
+* Improved: A chart showing live data locks its data panel with a notice; its own data is kept and comes back when the hub is off.
+* Improved: Live values are cached and refreshed on the interval you choose, so pages stay fast.
+
 = 1.0.3 = August 9 2026
 * Fixed: Block styles could load from cache after an update — stylesheets now version with the build.
 * Fixed: Chart type switcher alignment and style conflict inside the block toolbar.
@@ -200,4 +215,19 @@ You can simply search for the "bChart" block in the Gutenberg editor or use the 
 * Fix mirror issues
 
 = 1.0.0 =
-* Initial Release.
+* Initial Release
+
+== Upgrade Notice ==
+
+= 2.0.0 = November 21 2026
+Adds the Live Data Hub: feed charts from Google Sheets or WooCommerce. It is off by default, so your existing charts stay exactly as they are.
+
+= 1.0.4 = August 9 2026
+* Fixed: Block styles could load from cache after an update.
+* Fixed: Chart type switcher alignment and style conflict inside the block toolbar.
+
+= 1.0.3 = June 13 2026
+* Improved the admin dashboard experience and performance.
+
+= 1.0.2 = May 11 2026
+This version includes new premium styles, admin dashboard improvements, and shortcode support. Please update for the best experience.

@@ -14,6 +14,10 @@ if (!class_exists ('BPBCB_BChart') ) {
       require_once BPBCB_DIR_PATH . 'includes/class-bpbcb-ShortCode.php';
       require_once BPBCB_DIR_PATH . 'includes/Options.php';
 
+      // Live Data Hub: WooCommerce reports first, since the hub reads them.
+      require_once BPBCB_DIR_PATH . 'includes/class-bpbcb-woo-data.php';
+      require_once BPBCB_DIR_PATH . 'includes/class-bpbcb-live-data.php';
+
       //Load My Pricing Table Pathh
       $b_chart_legacy_path = BPBCB_DIR_PATH . '/b-chart/bchart.php';
 

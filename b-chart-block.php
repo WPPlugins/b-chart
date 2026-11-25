@@ -33,6 +33,31 @@ if (!class_exists('BPBCB_B_Chart')) {
               'const bpcbpricingurl = %s;',
               wp_json_encode( admin_url( 'edit.php?post_type=bpbcb_chart&page=block-dashboard#/pricing' ) )
           ), 'before' );
+
+          // Live Data Hub. Editor-only on purpose, so the nonce never reaches the
+          // front end. The settings nonce is withheld from users who could not save
+          // anyway, and the General panel hides the hub controls when it is absent.
+          if ( class_exists( 'BPBCB_Options' ) ) {
+            wp_enqueue_script( 'wp-util' ); // useWPAjax needs wp.ajax
+
+            $bpbcb_options = BPBCB_Options::getOptions();
+
+            $bpbcb_live_data = [
+              'enabled'    => (bool) $bpbcb_options['live_data_hub'],
+              'source'     => (string) $bpbcb_options['live_data_source'],
+              'interval'   => (int) $bpbcb_options['live_data_cache_ttl'],
+              'nonce'      => current_user_can( 'manage_options' ) ? wp_create_nonce( 'bpbcb_live_data_hub_nonce' ) : '',
+              // Separate nonce: reading a chart's live values is allowed for every
+              // editor, while changing the hub setting is not.
+              'themeNonce' => wp_create_nonce( 'bpbcb_live_theme_nonce' ),
+            ];
+
+            wp_add_inline_script(
+              'wp-util',
+              'window.bpbcbLiveData = ' . wp_json_encode( $bpbcb_live_data ) . ';',
+              'after'
+            );
+          }
         }
       function onInit(){
         register_block_type( __DIR__ . '/build' );
