@@ -4,12 +4,12 @@ Tags: chart, graph, chart js, data visualization, block
 Requires at least: 6.5+
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 Donate link: https://www.buymeacoffee.com/abuhayat
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Create and display a Data Chart on your site within a few clicks. Easily visualize your data !
+Create and display a Data Chart on your site within a few clicks. Easily visualize your data!
 
 
 == Description ==
@@ -184,6 +184,9 @@ You can simply search for the "bChart" block in the Gutenberg editor or use the 
 
 
 == Changelog ==
+
+= 2.0.1 = December 02 2026
+* New: Added a Black Friday deal page with live sale prices.
 
 = 2.0.0 = November 21 2026
 * New: Live Data Hub — feed charts from Google Sheets (public link or private sheet) or WooCommerce orders.
